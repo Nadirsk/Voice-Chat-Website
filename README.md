@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mehfil website
 
-## Getting Started
+Marketing site for the Mehfil app, plus the pages Google Play and the payment gateways need (privacy, terms, refund policy, child safety standards, account deletion, contact).
 
-First, run the development server:
+Built with Next.js (App Router) and Tailwind, exported as plain static HTML.
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # http://localhost:3000
+npm run build   # static site in out/
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before going live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every business detail is in `src/lib/site.ts`. Replace the placeholders:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Field | What to put |
+| --- | --- |
+| `url` | the real domain, e.g. `https://www.mehfil.app` |
+| `playStoreUrl` | the Play listing link once the app is published |
+| `company`, `address` | the legal name and address, exactly as on the Play Console / gateway KYC |
+| `supportEmail`, `privacyEmail`, `safetyEmail` | real mailboxes that someone reads |
+| `safetyContactName` | the child-safety point of contact (Play Console › Child safety standards) |
+| `coinPacks`, `firstRecharge` | must match the packs the admin panel actually sells |
 
-## Learn More
+The legal pages are drafts. Have them reviewed before publishing.
 
-To learn more about Next.js, take a look at the following resources:
+## Hosting
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`out/` is a plain folder of files. It can be uploaded to Cloudflare Pages, Netlify, GitHub Pages or any cPanel host. Point the domain at it and use HTTPS.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## URLs to give Google Play and the payment gateway
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Privacy policy: `/privacy/`
+- Account deletion: `/delete-account/`
+- Child safety standards: `/child-safety/`
+- Terms: `/terms/`
+- Refund and cancellation: `/refund-policy/`
+- Contact: `/contact/`
+- About: `/about/`
+- Pricing: `/coins/`

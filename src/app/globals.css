@@ -1,26 +1,213 @@
 @import "tailwindcss";
 
+/*
+ * Mehfil: a late-night gathering. Wine-dark room, lamplight gold, the logo's green used once.
+ * Display: Baloo 2. Body: Mukta. Urdu: Gulzar (Nastaliq).
+ */
+@theme {
+  --color-ink: #12050d;
+  --color-night: #12050d;
+  --color-wine: #240a19;
+  --color-plum: #2e0c20;
+  --color-oxblood: #4b0f2d;
+  --color-gold: #f2c35b;
+  --color-gold-deep: #b9822a;
+  --color-cream: #fbeed3;
+  --color-emerald: #1f9d55;
+  --font-sans: var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-baloo), var(--font-mukta), ui-sans-serif, sans-serif;
+  --font-urdu: var(--font-gulzar), serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: #f3e6ee;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Lattice + lamplight. Used by the hero and page headers. */
+.jaali {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 70% 60% at 70% 0%, rgb(242 195 91 / 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgb(120 20 60 / 0.45), transparent 70%),
+    linear-gradient(180deg, #2e0c20 0%, #1a0713 60%, #12050d 100%);
+}
+.jaali::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/art/jaali.svg") repeat;
+  background-size: 72px;
+  opacity: 0.07;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+}
+/* old name kept for the text pages */
+.bg-stage {
+  background: linear-gradient(180deg, #2e0c20 0%, #1a0713 100%);
+}
+
+.text-gold-grad {
+  background: linear-gradient(180deg, #fff1c9 0%, #f2c35b 50%, #b9822a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #ffd978 0%, #eeb042 60%, #c48a2c 100%);
+  color: #2a0f00;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 6px 18px -6px rgb(242 195 91 / 0.6);
+}
+
+.card {
+  background: rgb(255 255 255 / 0.035);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 14px;
+}
+
+/* A lit plinth under a gift */
+.plinth {
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(242 195 91 / 0.55), rgb(242 195 91 / 0.08) 55%, transparent 72%);
+}
+
+/* Dotted leader between a name and a price, like a menu */
+.leader {
+  flex: 1;
+  border-bottom: 2px dotted rgb(242 195 91 / 0.35);
+  margin: 0 0.6rem 0.35rem;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(var(--r, 0deg));
+  }
+}
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-420px) translateX(var(--dx, 0)) scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.bob {
+  animation: bob 6s ease-in-out infinite;
+}
+.rise {
+  animation: rise 7s linear infinite;
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* Long-form legal text */
+.prose-legal {
+  line-height: 1.75;
+  font-size: 1.05rem;
+  color: #eadbe3;
+}
+.prose-legal h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fbeed3;
+}
+.prose-legal h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+}
+.prose-legal p,
+.prose-legal ul,
+.prose-legal ol,
+.prose-legal table {
+  margin-bottom: 1rem;
+}
+.prose-legal ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+.prose-legal ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+.prose-legal li {
+  margin-bottom: 0.35rem;
+}
+.prose-legal li::marker {
+  color: #f2c35b;
+}
+.prose-legal a {
+  color: #f2c35b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-legal strong {
+  color: #fff;
+}
+.prose-legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+.prose-legal th,
+.prose-legal td {
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  padding: 0.7rem 0.75rem 0.7rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-legal th {
+  color: #f2c35b;
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid #f2c35b;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bob,
+  .rise,
+  .marquee {
+    animation: none;
+  }
 }

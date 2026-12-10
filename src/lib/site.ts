@@ -36,6 +36,16 @@ export const site = {
   jurisdiction: "India",
 } as const;
 
+/**
+ * Store proof, shown in the hero and in the app's structured data only once it is real.
+ * Copy the numbers from the Play Console after launch; never estimate them.
+ */
+export const proof: { rating: number | null; reviews: number | null; downloads: string | null } = {
+  rating: null, // e.g. 4.6
+  reviews: null, // e.g. 12840
+  downloads: null, // e.g. "100K+"
+};
+
 export const nav = [
   { href: "/#room", label: "Rooms" },
   { href: "/hosts/", label: "Hosts" },

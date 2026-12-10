@@ -1,0 +1,19 @@
+# Mehfil
+
+> Mehfil is a free live voice chat app for Android (18+). People join voice rooms with 8, 9, 12 or 15 mic seats, talk, chat, play music into the room, send animated gifts with coins, level up (Wealth and Charm levels 1–120, eight VIP tiers), pair up as CP couples, and hosts in agencies earn daily rewards for time on the mic.
+
+## Pages
+- [Home (English)](/): what the app is, rooms, gifts, levels, hosting, FAQ
+- [Home in Urdu](/ur/), [Hindi](/hi/), [Arabic](/ar/)
+- [Hosts & agencies](/hosts/): how hosting rewards work
+- [Coins & pricing](/coins/): coin packs and prices in INR
+- [Safety center](/safety/): blocking, reporting, moderation
+- [Contact](/contact/)
+
+## Policies
+- [Privacy Policy](/privacy/)
+- [Terms of Service](/terms/)
+- [Refund & Cancellation](/refund-policy/)
+- [Community Guidelines](/community-guidelines/)
+- [Child Safety Standards](/child-safety/)
+- [Delete Account](/delete-account/): how to delete a Mehfil account with or without the app

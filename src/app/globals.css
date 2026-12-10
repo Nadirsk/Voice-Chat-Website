@@ -17,6 +17,7 @@
   --font-sans: var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-baloo), var(--font-mukta), ui-sans-serif, sans-serif;
   --font-urdu: var(--font-gulzar), serif;
+  --font-arabic: var(--font-bhaijaan), var(--font-mukta), sans-serif;
 }
 
 :root {
@@ -37,6 +38,51 @@ h2,
 h3 {
   font-family: var(--font-display);
   letter-spacing: -0.01em;
+}
+
+/*
+ * Per-language type. Unlayered, so these beat Tailwind's leading-* utilities.
+ * Arabic: Baloo Bhaijaan 2 (the Arabic sibling of Baloo 2). Urdu: Gulzar Nastaliq, which needs tall lines.
+ * Hindi: Baloo 2 / Mukta's Devanagari, with room for the matras above the headline.
+ * Connected scripts never get letter-spacing.
+ */
+html[lang="ar"] {
+  --font-sans: var(--font-bhaijaan), var(--font-mukta), ui-sans-serif, sans-serif;
+  --font-display: var(--font-bhaijaan), var(--font-mukta), ui-sans-serif, sans-serif;
+}
+/* Latin faces first: they have no Arabic-script glyphs, so Urdu falls through to Gulzar while
+   Latin words (Mehfil, VIP, Google Play) and digits keep the site's own faces. */
+html[lang="ur"] {
+  --font-sans: var(--font-mukta), var(--font-gulzar), serif;
+  --font-display: var(--font-baloo), var(--font-gulzar), serif;
+}
+html[lang="hi"] {
+  --font-sans: var(--font-mukta), var(--font-mukta-deva), ui-sans-serif, sans-serif;
+  --font-display: var(--font-baloo), var(--font-baloo-deva), var(--font-mukta-deva), ui-sans-serif, sans-serif;
+}
+html[lang="ar"] :is(h1, h2, h3),
+html[lang="ur"] :is(h1, h2, h3) {
+  letter-spacing: 0;
+}
+html[lang="ar"] :is(h1, h2, h3) {
+  line-height: 1.3;
+}
+html[lang="ur"] :is(h1, h2, h3) {
+  font-family: var(--font-gulzar), var(--font-baloo), serif;
+  line-height: 1.75;
+  font-weight: 400;
+}
+html[lang="ur"] body {
+  line-height: 2;
+}
+html[lang="ur"] .hero-h1 {
+  margin-top: 0;
+}
+html[lang="hi"] :is(h1, h2, h3) {
+  line-height: 1.3;
+}
+html[lang="hi"] .hero-h1 {
+  margin-top: 0.25rem;
 }
 
 /* Lattice + lamplight. Used by the hero and page headers. */
@@ -116,6 +162,29 @@ h3 {
     opacity: 0;
   }
 }
+@keyframes chat-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+.chat-in {
+  animation: chat-in 0.3s ease-out;
+}
+
+/* Hero phone held at a 3D angle; the Tilt component moves --rx/--ry with the pointer */
+.tilt {
+  transform: rotateY(var(--ry, -14deg)) rotateX(var(--rx, 6deg)) rotateZ(-2deg);
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tilt .phone-edge {
+  box-shadow:
+    18px 40px 90px -30px rgb(0 0 0 / 0.95),
+    6px 0 0 -1px #3a2410,
+    0 0 0 6px rgb(242 195 91 / 0.06);
+}
+
 @keyframes marquee {
   to {
     transform: translateX(-50%);
@@ -207,7 +276,11 @@ h3 {
   }
   .bob,
   .rise,
-  .marquee {
+  .marquee,
+  .chat-in {
     animation: none;
+  }
+  .tilt {
+    transition: none;
   }
 }

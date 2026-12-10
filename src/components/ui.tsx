@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { legalLinks, nav, site } from "@/lib/site";
+import { dicts, home, localeMeta, locales, type Locale } from "@/i18n/dict";
+import { legalLinks, site } from "@/lib/site";
 
-export function Logo({ size = 40 }: { size?: number }) {
+export function Logo({ size = 40, href = "/" }: { size?: number; href?: string }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label={`${site.name} home`}>
+    <Link href={href} className="flex items-center gap-2.5" aria-label={`${site.name} home`} dir="ltr">
       <Image src="/brand/logo.png" alt="" width={size} height={size} priority />
       <span className="font-display text-2xl font-bold leading-none text-cream">{site.name}</span>
     </Link>
@@ -24,51 +25,116 @@ function PlayMark() {
 }
 
 /** Store badge in Google's black style. Swap for the official badge artwork from Google's badge page before launch. */
-export function PlayButton({ className = "" }: { className?: string }) {
+export function PlayButton({ className = "", lang = "en" }: { className?: string; lang?: Locale }) {
   return (
     <a
       href={site.playStoreUrl}
       rel="noopener"
+      dir="ltr"
       className={`inline-flex items-center gap-3 rounded-xl border border-white/30 bg-black px-5 py-2.5 text-white transition hover:border-white/60 ${className}`}
     >
       <PlayMark />
       <span className="flex flex-col leading-none">
-        <span className="text-[11px] uppercase tracking-[0.08em] text-white/80">Get it on</span>
-        <span className="mt-1 text-[22px] font-medium tracking-tight">Google Play</span>
+        <span lang={lang} className="text-[11px] uppercase tracking-[0.08em] text-white/80">
+          {dicts[lang].play.small}
+        </span>
+        <span lang="en" className="mt-1 font-sans text-[22px] font-medium tracking-tight">
+          Google Play
+        </span>
       </span>
     </a>
   );
 }
 
-export function Header() {
+function navFor(lang: Locale) {
+  const t = dicts[lang].nav;
+  return [
+    { href: home(lang, "#room"), label: t.rooms },
+    { href: "/hosts/", label: t.hosts },
+    { href: "/coins/", label: t.coins },
+    { href: "/safety/", label: t.safety },
+    { href: "/contact/", label: t.contact },
+  ];
+}
+
+function GlobeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path fill="none" stroke="currentColor" strokeWidth="1.6" d="M3 12h18M12 3c2.6 2.7 3.8 5.7 3.8 9s-1.2 6.3-3.8 9c-2.6-2.7-3.8-5.7-3.8-9S9.4 5.7 12 3Z" />
+    </svg>
+  );
+}
+
+/** Links to the home page in every language. Each name is written in its own script. */
+function LangLinks({ lang, className }: { lang: Locale; className: string }) {
+  return (
+    <>
+      {locales.map((l) => (
+        <Link
+          key={l}
+          href={localeMeta[l].path}
+          hrefLang={l}
+          lang={l}
+          aria-current={l === lang ? "true" : undefined}
+          className={`${className} ${l === lang ? "text-gold" : ""}`}
+        >
+          {localeMeta[l].name}
+        </Link>
+      ))}
+    </>
+  );
+}
+
+export function Header({ lang = "en" }: { lang?: Locale }) {
+  const t = dicts[lang].nav;
+  const nav = navFor(lang);
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-ink/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] text-white/75 md:flex">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+        <Logo href={home(lang)} />
+        <nav aria-label="Main" className="hidden items-center gap-7 text-[15px] text-white/75 md:flex">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="transition hover:text-gold">
               {n.label}
             </Link>
           ))}
+          <details className="relative">
+            <summary
+              className="flex cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 py-1.5 transition hover:text-gold [&::-webkit-details-marker]:hidden"
+              aria-label={t.language}
+            >
+              <GlobeIcon />
+              <span lang={lang}>{localeMeta[lang].name}</span>
+            </summary>
+            <div className="absolute end-0 mt-2 flex w-40 flex-col rounded-xl border border-white/10 bg-wine p-1.5 shadow-2xl">
+              <LangLinks lang={lang} className="rounded-lg px-3 py-2 hover:bg-white/5" />
+            </div>
+          </details>
           <a href={site.playStoreUrl} rel="noopener" className="btn-gold rounded-lg px-4 py-2 font-semibold">
-            Get the app
+            {t.getApp}
           </a>
         </nav>
         <details className="relative md:hidden">
-          <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border border-white/15 [&::-webkit-details-marker]:hidden" aria-label="Menu">
+          <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border border-white/15 [&::-webkit-details-marker]:hidden" aria-label={t.menu}>
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
               <path stroke="currentColor" strokeWidth="2" strokeLinecap="round" d="M4 7h16M4 12h10M4 17h16" />
             </svg>
           </summary>
-          <nav aria-label="Mobile" className="absolute right-0 mt-2 flex w-60 flex-col rounded-xl border border-white/10 bg-wine p-2 shadow-2xl">
+          <nav aria-label="Mobile" className="absolute end-0 mt-2 flex w-64 flex-col rounded-xl border border-white/10 bg-wine p-2 shadow-2xl">
             {nav.map((n) => (
               <Link key={n.href} href={n.href} className="rounded-lg px-4 py-3 text-white/90 hover:bg-white/5">
                 {n.label}
               </Link>
             ))}
-            <a href={site.playStoreUrl} rel="noopener" className="btn-gold mt-1 rounded-lg px-4 py-3 text-center font-semibold">
-              Get the app
+            <p className="mt-2 flex items-center gap-1.5 border-t border-white/10 px-4 pb-1 pt-3 text-xs text-white/45">
+              <GlobeIcon /> {t.language}
+            </p>
+            <div className="grid grid-cols-2 px-2">
+              <LangLinks lang={lang} className="rounded-lg px-2 py-2 text-white/85 hover:bg-white/5" />
+            </div>
+            <a href={site.playStoreUrl} rel="noopener" className="btn-gold mt-2 rounded-lg px-4 py-3 text-center font-semibold">
+              {t.getApp}
             </a>
           </nav>
         </details>
@@ -77,43 +143,46 @@ export function Header() {
   );
 }
 
-export function Footer() {
+export function Footer({ lang = "en" }: { lang?: Locale }) {
   const year = new Date().getFullYear();
+  const t = dicts[lang].footer;
   return (
     <footer className="mt-auto border-t border-white/[0.06] bg-black/40">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <Logo />
-          <p className="mt-4 max-w-xs text-white/60">Live voice rooms for friends, hosts and late-night talkers.</p>
-          <p lang="ur" dir="rtl" className="mt-2 text-left font-urdu text-3xl leading-[2] text-emerald">
+          <Logo href={home(lang)} />
+          <p className="mt-4 max-w-xs text-white/60">{t.tagline}</p>
+          <p lang="ur" dir="rtl" className="mt-2 text-start font-urdu text-3xl leading-[2] text-emerald" aria-hidden="true">
             محفل
           </p>
         </div>
-        <FooterCol title="App">
-          <Link href="/#room">Inside a room</Link>
-          <Link href="/#gifts">Gifts</Link>
-          <Link href="/hosts/">Hosts &amp; agencies</Link>
-          <Link href="/coins/">Coins &amp; pricing</Link>
+        <FooterCol title={t.app}>
+          <Link href={home(lang, "#room")}>{t.room}</Link>
+          <Link href={home(lang, "#gifts")}>{t.gifts}</Link>
+          <Link href="/hosts/">{t.hosts}</Link>
+          <Link href="/coins/">{t.coins}</Link>
         </FooterCol>
-        <FooterCol title="Company">
-          <Link href="/about/">About us</Link>
-          <Link href="/contact/">Contact us</Link>
-          <Link href="/safety/">Safety center</Link>
-          <Link href="/#faq">FAQ</Link>
+        <FooterCol title={t.company}>
+          <Link href="/about/">{t.about}</Link>
+          <Link href="/contact/">{t.contact}</Link>
+          <Link href="/safety/">{t.safety}</Link>
+          <Link href={home(lang, "#faq")}>{t.faq}</Link>
         </FooterCol>
-        <FooterCol title="Legal">
-          {legalLinks.map((l) => (
+        <FooterCol title={t.legal}>
+          {legalLinks.map((l, i) => (
             <Link key={l.href} href={l.href}>
-              {l.label}
+              {t.legalLinks[i]}
             </Link>
           ))}
+          {t.legalNote ? <p className="text-xs text-white/35">{t.legalNote}</p> : null}
         </FooterCol>
       </div>
       <div className="border-t border-white/[0.06]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-white/40 sm:flex-row sm:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-white/40 sm:flex-row sm:justify-between" lang="en" dir="ltr">
           <p>
             © {year} {site.company}
           </p>
+          <p>Animations: LottieFiles community (Lottie Simple License).</p>
           <p>Google Play and the Google Play logo are trademarks of Google LLC.</p>
         </div>
       </div>

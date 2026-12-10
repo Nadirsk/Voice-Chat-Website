@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  // Two root layouts (English, and /ur|hi|ar), so the 404 page needs its own document.
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {
